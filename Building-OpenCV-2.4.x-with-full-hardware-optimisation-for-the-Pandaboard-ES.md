@@ -43,7 +43,7 @@ Run Cmake curses GUI to enable/disable OpenCV related configurations:
 You can install Cmake curses GUI by using  
 `sudo apt-get install ccmake`  
 Now run Cmake curses GUI  
-`ccmake`  
+`ccmake .`  (Don't forget the dot !)  
 
 This will bring up a screen full of options that can be edited. Make sure that the following items are OFF. If it is ON, you can toggle it by scrolling to the option and hitting Enter  
 
