@@ -27,9 +27,11 @@ In case you don't have any of these, install these first before proceeding.
 * Edit Cmake variables to tell it to use the cross compiler.  
 `gedit ../platforms/linux/arm-gnueabi.toolchain.cmake`  
 add these lines at appropriate place in the file:  
+
 `set( CMAKE_C_COMPILER gcc-arm-linux-gnueabihf)`  
 `set( CMAKE_CXX_COMPILER g++-arm-linux-gnueabihf)`  
-Set additional C_FLAGS if you need:  
+**NOTE:**in case you installed a different tool chain like the codesourcery's toolchain, replace the compiler with your correct compiler prefixes)  
+Set additional C_FLAGS for utilizing the hardware to the fullest:  
 ```set(CMAKE_C_FLAGS "-mcpu=cortex-a8 -O3 -mfloat-abi=hard -ftree-vectorize -ftree-vectorizer-verbose=9" CACHE STRING "c flags")```  
 
 ***Run cmake***  
@@ -45,7 +47,7 @@ You can install Cmake curses GUI by using
 Now run Cmake curses GUI  
 `ccmake .`  (Don't forget the dot !)  
 
-This will bring up a screen full of options that can be edited. Make sure that the following items are OFF. If it is ON, you can toggle it by scrolling to the option and hitting Enter  
+This will bring up a screen full of options that can be edited. Make sure that the following items are **OFF**. If it is ON, you can toggle it by scrolling to the option and hitting Enter  
 
 * BUILD_NEW_PYTHON_SUPPORT  
 * BUILD_TESTS  
@@ -66,10 +68,12 @@ This will bring up a screen full of options that can be edited. Make sure that t
 * WITH_TIFF
 * WITH_UNICAP
 * WTH_V4L
-* WITH_XINE 
+* WITH_XINE  
 
-
-
+Make sure you run `ccmake .` and turn **OFF** these parameters otherwise you may get some build errors.  
+Now go ahead and run make by entering:  
+`make |& tee log_of_make.txt`  
+The log_of_make.txt will be use full for future reference or in case of errors. Since the `ftree-vetorizer-verbose=9` (Value is from 1 to 9. 9 being the most verbose level) flag was used, the output contains detail information about what was vectorized by the compiler (for SIMD) like how many loops were vectorized in a functions etc...  
 
 
 To build OpenCV 2.4.0 with libjpeg-turbo you need:
