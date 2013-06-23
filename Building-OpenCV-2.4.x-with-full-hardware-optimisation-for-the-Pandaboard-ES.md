@@ -16,13 +16,13 @@ The following packages are needed for cross compiling OpenCV on the host compute
 In case you don't have any of these, install these first before proceeding.
 
 * Get opencv source and prepare to build  
-```mkdir opencv
-cd opencv  
-git clone https://github.com/Itseez/opencv.git  
-cd opencv-master    
-mkdir build  
-cd build
-```  
+`mkdir opencv`  
+`cd opencv`    
+`git clone https://github.com/Itseez/opencv.git`  
+`cd opencv-master`    
+`mkdir build`  
+`cd build`  
+  
 
 * Edit Cmake variables to tell it to use the cross compiler.  
 `gedit ../platforms/linux/arm-gnueabi.toolchain.cmake`  
@@ -33,7 +33,7 @@ Set additional C_FLAGS if you need:
 ```set(CMAKE_C_FLAGS "-mcpu=cortex-a8 -O3 -mfloat-abi=hard -ftree-vectorize -ftree-vectorizer-verbose=9" CACHE STRING "c flags")```  
 
 ***Run cmake***  
-```cmake -DUSE_NEON=ON -DWITH_TBB=ON -DBUILD_TBB=ON -DBUILD_EXAMPLES=ON  -DCMAKE_TOOLCHAIN_FILE=../platforms/linux/arm-gnueabi.toolchain.cmake ../ |& tee LOG_OF_CMAKE_OUTPUT.txt```  
+    cmake -DUSE_NEON=ON -DWITH_TBB=ON -DBUILD_TBB=ON -DBUILD_EXAMPLES=ON      -DCMAKE_TOOLCHAIN_FILE=../platforms/linux/arm-gnueabi.toolchain.cmake ../ |& tee     LOG_OF_CMAKE_OUTPUT.txt 
 
 ### flags need explanation? ( to be added)  
 
