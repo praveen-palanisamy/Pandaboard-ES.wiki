@@ -32,7 +32,7 @@ add these lines at appropriate place in the file:
 `set( CMAKE_CXX_COMPILER g++-arm-linux-gnueabihf)`  
 **NOTE:**in case you installed a different tool chain like the codesourcery's toolchain, replace the compiler with your correct compiler prefixes)  
 Set additional C_FLAGS for utilizing the hardware to the fullest:  
-```set(CMAKE_C_FLAGS "-mcpu=cortex-a8 -O3 -mfloat-abi=hard -ftree-vectorize -ftree-vectorizer-verbose=9" CACHE STRING "c flags")```  
+```set(CMAKE_C_FLAGS "-mcpu=cortex-a9 -O3 -mfloat-abi=hard -ftree-vectorize -ftree-vectorizer-verbose=9" CACHE STRING "c flags")```  
 
 ***Run cmake***  
     cmake -DUSE_NEON=ON -DWITH_TBB=ON -DBUILD_TBB=ON -DBUILD_EXAMPLES=ON      -DCMAKE_TOOLCHAIN_FILE=../platforms/linux/arm-gnueabi.toolchain.cmake ../ |& tee     LOG_OF_CMAKE_OUTPUT.txt 
