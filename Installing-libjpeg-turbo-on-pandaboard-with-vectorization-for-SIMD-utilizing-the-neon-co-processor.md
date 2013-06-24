@@ -1,4 +1,4 @@
-**Jpeg turbo**
+**Jpeg turbo**  
 [libjpeg-turbo](http://libjpeg-turbo.virtualgl.org/) is a fork of the original IJG libjpeg which uses SIMD to accelerate baseline JPEG compression and decompression. libjpeg is a library that implements JPEG image encoding, decoding and transcoding.
 libjpeg-turbo is generally 2-4x as fast as [libjpeg](http://www.ijg.org/).  
 
@@ -25,6 +25,6 @@ Similarly Find the "CXXFLAGS" and replace it to :
 `sudo make`  
 `sudo make install`  
 
-**DOne**
-
+**DOne**  
+libjpeg-turbo is now installed at /opt/libjpeg-turbo  
 
