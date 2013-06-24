@@ -7,7 +7,7 @@ Run GCC's script to build all the prerequisite packages.
 `./contrib/download_prerequisites`  
 `mkdir build`  
 `cd build`  
-`./configure`  
+`../configure --disable-multilib`  
 Once the configuration is done, run make  
 `make`  
 `make install`  
