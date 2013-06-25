@@ -1,4 +1,4 @@
-## **Setting up a cross compiling environment for developing linux applications for embedded targets.**
+##1.  **Setting up an environment using scratchbox 2 for developing applications for embedded targets.**
 This wiki will walk you through the process of setting up a cross compiling environment on a Linux machine (Ubuntu 12.04,x64) for developing linux applications for the Pandaboard ES. The same procedure should work on other linux platforms too.
 
 **NOTE:** _This wiki assumes you have the basic knowledge required to understand the overall process. This wiki will just help you with the process. In case you encounter terms/tools you are not familiar with, feel free to open a new tab, google it, understand it and comeback!_
@@ -45,8 +45,30 @@ sb2 ./configure
 sb2 make -jN
 sb2 make install DESTDIR=$pandarootfs
 
-
-
-
-
 # to be continued
+
+
+##2.  **Setting up an environment using chroot for developing applications for embedded targets.**  
+Make sure you have `qemu-user-static` using : `dpkg -l qemu-user-static`  
+Otherwise install it:  
+`$ sudo apt-get install qemu-user-static`  
+Mount the SD card which you use to boot pandaboard. In case you have the rootfs on a different media USB/ HDD for your embedded target, mount that on your linux host system.  
+Assuming you have mounted the rootfs on /media/rootfs/ , `cd /media/rootfs`  
+Copy the qemu for arm file  
+`cp /usr/bin/qemu-arm-static usr/bin/`  
+To make sure you have internet connectivity after you chroot, copy the network settings from your host to your target system.  
+`mv etc/resolv.conf etc/resolv.conf.saved`  
+`cp /etc/resolv.conf etc/resolv.conf`  
+Mount and bind `sys` `proc`  and `dev` :  
+`for m in `echo 'sys dev proc'`; do sudo mount /$m ./$m -o bind;`  
+
+Now we are Chroot into the target system:   
+`sudo LC_ALL=C chroot . /bin/bash`  
+
+Here on, you can run commands as if you are on the target  (eg: the Pandaboard ES). What ever program you run from this terminal, what ever operations you perform from this terminal, what ever you install , EVERYTHING will affect the new rootfs which is your target's rootfs.  
+
+When you are done, you can unmount the mounted file system to exit the chroot:  
+`  for m in `echo 'sys dev proc'`; do sudo umount ./$m; done`  
+
+ 
+
