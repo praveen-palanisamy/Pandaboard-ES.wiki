@@ -71,4 +71,8 @@ EGLFS support .......... yes
 DirectFB support ....... no
 LinuxFB support ........ yes
 KMS support ............ no```   
-   
+
+** In case GCC reports error related to `qtimerinfo_unix.cpp` when you run make **   
+Apply the patch from here :`https://codereview.qt-project.org/#change,48831`   
+** In case the `ar` , part of the binutils of you cross compiling toolchain says `sorry - this program has been built without plugin support` **   
+Bad sign :/. Time to get a new toolchain which was built with plugin support or If you are building the GNU binutils yourself,use --enable-plugins when you run configure.   
