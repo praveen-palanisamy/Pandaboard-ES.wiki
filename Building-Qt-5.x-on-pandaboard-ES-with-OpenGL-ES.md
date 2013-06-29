@@ -8,6 +8,10 @@ Qt 5 configuration options n flags : http://qt.developpez.com/doc/5.0-snapshot/c
    
    
 **Dont forget to shadow build. make confclean isnt supported in Qt5. re-configuration will be a problem**
+      
+   
+** Configure options**
+` ../configure -v -arch arm -prefix /media/rootfs/home/praveen/Documents/Qt5 -release -opensource  -opengl es2 -no-xcb -no-pch -make examples -verbose -xplatform linux-pandaboard-g++ -qt-zlib -qt-libpng -qt-libjpeg -qt-sql-sqlite -sysroot /media/rootfs |& tee log_of_configure.txt`   
    
    
 **Log of configure**   
