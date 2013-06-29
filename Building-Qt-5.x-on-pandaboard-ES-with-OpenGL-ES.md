@@ -4,4 +4,7 @@ Qt 4.x used a platform plugin for the OpenGL ES 2
 (SGX based) platforms: with the elimination of the display plugin, Qt5 no longer uses or supports blits via pvr2d or wsegl and instead directly uses the egl (window) capabilities exposed by the GL driver. This eliminates immediately a large portion of pvr2d/wsegl version related issures that cropped up in earlier Qt versions.```   
    
    
-Qt 5 configuration options n flags : http://qt.developpez.com/doc/5.0-snapshot/configure-options/
+Qt 5 configuration options n flags : http://qt.developpez.com/doc/5.0-snapshot/configure-options/   
+   
+   
+**Dont forget to shadow build. make confclean isnt supported in Qt5. re-configuration will be a problem**   
