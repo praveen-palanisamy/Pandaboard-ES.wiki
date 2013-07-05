@@ -37,7 +37,8 @@ Set additional C_FLAGS for utilizing the hardware to the fullest:
 ***Run cmake***  
     cmake -DUSE_NEON=ON -DWITH_TBB=ON -DBUILD_TBB=ON -DBUILD_EXAMPLES=ON      -DCMAKE_TOOLCHAIN_FILE=../platforms/linux/arm-gnueabi.toolchain.cmake ../ |& tee     LOG_OF_CMAKE_OUTPUT.txt 
 
-### flags need explanation? ( to be added)  
+
+### flags need explanation? (To be added on request)  
 
 Look at the LOG_OF_CMAKE_OUTPUT.txt to see what exactly happend.  
 
