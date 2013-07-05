@@ -1,6 +1,6 @@
 * ####**[[Building-GCC-4.8.1-from-source-on-pandaboardES | Building-GCC-4.8.1-from-source-on-pandaboardES ]]**
 
-* ####**[[Building OpenCV 2.4.x with full hardware optimisation for the Pandaboard ES | Building OpenCV 2.4.x with full hardware optimisation for the Pandaboard ES ]]**
+* ####**[[Building OpenCV 2.4.x with full hardware optimization for the Pandaboard ES | Building OpenCV 2.4.x with full hardware optimization for the Pandaboard ES ]]**
 
 * ####**[[Building Qt 5.x on pandaboard ES with OpenGL ES | Building Qt 5.x on pandaboard ES with OpenGL ES ]]**
 
