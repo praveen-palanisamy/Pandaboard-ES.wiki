@@ -46,9 +46,7 @@ static int read_frame_v4l2(CvCaptureCAM_V4L* capture) {
    return 1;
 }
    
-```    
-   
-
+```
 Main loop to continuously capture frames from a v4l2 device:   
    
 ``` C++
