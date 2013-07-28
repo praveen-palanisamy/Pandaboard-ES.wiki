@@ -1,4 +1,4 @@
- A simple function to de-queue a filled buffer from the camera driver's outgoing queue and to en-queue an empty buffer to grab the next frame        
+A simple function to de-queue a filled buffer from the camera driver's outgoing queue and to en-queue an empty buffer to grab the next frame        
 
 ``` C++   
    
@@ -51,7 +51,7 @@ static int read_frame_v4l2(CvCaptureCAM_V4L* capture) {
 
 Main loop to continuously capture frames from a v4l2 device:   
    
-```C++
+``` C++
 
 static void mainloop_v4l2(CvCaptureCAM_V4L* capture) {
     unsigned int count;
