@@ -1,5 +1,5 @@
    
-```C
+```C++
 
 static void mainloop_v4l2(CvCaptureCAM_V4L* capture) {
     unsigned int count;
