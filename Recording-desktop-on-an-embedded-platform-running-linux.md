@@ -21,9 +21,10 @@ Make sure you have installed ffmpeg. `sudo apt-get install ffmpeg`
 
 **Screen capture using ffmpeg**   
 `ffmpeg -v 1 -r 30 -f x11grab -s 640x480 -i :0.0 -vcodec libx264 -preset ultrafast -crf 0 -threads 0 screencast.mkv   </dev/null &> /dev/null &`   
+OR   
+`ffmpeg -f x11grab -r 25 -s 800x600 -i :0.0 /tmp/outputFile.mpg </dev/null &> /dev/null &`   
 You could change the parameters the way you want.   
 This will run ffmpeg and it'll start recording the desktop screen at 640x480 resolution from the XPOS=0,YPOS=0 to the whole screen and write it into screencast.mkv (which you can compress later).   
 
 Now that a screen capturing program is running, you can start your program/work which you want to be recorded.    
 When you want to turn off the capture, go to the console and enter `fg` to bring back the ffmpeg's process and enter `Ctrl +c` it'll save the file.   
-
