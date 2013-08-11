@@ -20,6 +20,8 @@ Let's use ffmpeg (or libav) for capturing the screen of our desktop.
 Make sure you have installed ffmpeg. `sudo apt-get install ffmpeg`   
 
 **Screen capture using ffmpeg**   
+`ffmpeg -f x11grab -i :0.0 -s 640x480 -aspect 16:9 -sameq -crf 0 /path/to/ouput/file.mpg`   
+OR   
 
 `ffmpeg -f x11grab -r 25 -s 800x600 -i :0.0 -sameq /tmp/outputFile.mpg </dev/null &> /dev/null &`   
 You could change the parameters the way you want.   
