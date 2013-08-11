@@ -59,3 +59,11 @@ From the above output, the window starts at (67,24) which is the co-ordinates of
 Using these info, we could capture/record only this specific window using ffmpeg like this:   
 `ffmpeg -f x11grab -r 25 -s 1299x744 -i :0.0+67,24 /tmp/outputFile.mpg`   
 the `-s` argument takes the size in width x height format and the Xpos and Ypos are specified like this `-i :0.0+Xpos,Ypos`   
+**record single window, use mouse to click on the window to start recording**   
+```
+
+ffmpeg -f alsa -ac 2 -i hw:0,0 -f x11grab -r 30 -s $(xwininfo -frame | grep -oEe 'geometry [0-9]+x[0-9]+' | grep -oEe '[0-9]+x[0-9]+') -i :0.0+$(xwininfo -frame | grep -oEe 'Corners:\s+\+[0-9]+\+[0-9]+' | grep -oEe '[0-9]+\+[0-9]+' | sed -e 's/\+/,/' ) -acodec pcm_s16le -vcodec libx264 -preset ultrafast -crf 0 -threads 0 -y screencast_out.avi
+
+```   
+
+
