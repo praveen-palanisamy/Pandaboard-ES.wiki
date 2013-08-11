@@ -4,7 +4,7 @@ On a embedded linux platform, the resources available are limited. A screen capt
 Before diving into the main part, let's go through some pre-requisites which we'll be using.    
 **Run a process/program in the background**   
 At times we may want to run a program but we don't want it to use the terminal as it's stdout to display it's output. Which blocks that terminal instance from further use. We have to open a new terminal in case we want to run a different program to concurrently.
-###### For example:   
+###### Use case scenario:      
 On a embedded system, you may disable the display manager to reduce CPU load and so you may just be running a X server. In this case you'll be left with only one xterm (terminal/console) and if you open a new `xterm` it may be overlaid on top of the existing terminal and you wont have a way to switch (alt+tab) or move the window because there's no display manager running. And now you may want to start the screen capturing program and run your main program from the single available console.   
    
 **To start a program/process in the background**   
@@ -29,8 +29,11 @@ This will run ffmpeg and it'll start recording the desktop screen at 640x480 res
 Now that a screen capturing program is running, you can start your program/work which you want to be recorded.    
 When you want to turn off the capture, go to the console and enter `fg` to bring back the ffmpeg's process and enter `Ctrl +c` it'll save the file.   
 **Capturing a specific window**   
-Enter `xwininfo` in the terminal. It'll ask you to click on the window about which you want to know the information. Click on the desired window. You'll get an output similar to this:   
-```    Absolute upper-left X:  67
+Enter `xwininfo` in the terminal. It'll ask you to click on the window about which you want to know the information. Click on the desired window. You'll get an output similar to this:  
+    
+```    
+
+  Absolute upper-left X:  67
   Absolute upper-left Y:  24
   Relative upper-left X:  0
   Relative upper-left Y:  0
