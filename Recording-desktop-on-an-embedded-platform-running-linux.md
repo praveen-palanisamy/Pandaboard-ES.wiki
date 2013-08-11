@@ -20,9 +20,8 @@ Let's use ffmpeg (or libav) for capturing the screen of our desktop.
 Make sure you have installed ffmpeg. `sudo apt-get install ffmpeg`   
 
 **Screen capture using ffmpeg**   
-`ffmpeg -v 1 -r 30 -f x11grab -s 640x480 -i :0.0 -vcodec libx264 -preset ultrafast -crf 0 -threads 0 screencast.mkv   </dev/null &> /dev/null &`   
-OR   
-`ffmpeg -f x11grab -r 25 -s 800x600 -i :0.0 /tmp/outputFile.mpg </dev/null &> /dev/null &`   
+
+`ffmpeg -f x11grab -r 25 -s 800x600 -i :0.0 -sameq /tmp/outputFile.mpg </dev/null &> /dev/null &`   
 You could change the parameters the way you want.   
 This will run ffmpeg and it'll start recording the desktop screen at 640x480 resolution from the XPOS=0,YPOS=0 to the whole screen and write it into screencast.mkv (which you can compress later).   
 
@@ -57,7 +56,7 @@ Enter `xwininfo` in the terminal. It'll ask you to click on the window about whi
 
 From the above output, the window starts at (67,24) which is the co-ordinates of the upper left corner of the window. The width of the window is =1299 and the height=744.   
 Using these info, we could capture/record only this specific window using ffmpeg like this:   
-`ffmpeg -f x11grab -r 25 -s 1299x744 -i :0.0+67,24 /tmp/outputFile.mpg`   
+`ffmpeg -f x11grab -r 25 -s 1299x744 -i :0.0+67,24 -sameq /tmp/outputFile.mpg`   
 the `-s` argument takes the size in width x height format and the Xpos and Ypos are specified like this `-i :0.0+Xpos,Ypos`   
 **record single window, use mouse to click on the window to start recording**   
    
