@@ -28,3 +28,31 @@ This will run ffmpeg and it'll start recording the desktop screen at 640x480 res
 
 Now that a screen capturing program is running, you can start your program/work which you want to be recorded.    
 When you want to turn off the capture, go to the console and enter `fg` to bring back the ffmpeg's process and enter `Ctrl +c` it'll save the file.   
+**Capturing a specific window**   
+Enter `xwininfo` in the terminal. It'll ask you to click on the window about which you want to know the information. Click on the desired window. You'll get an output similar to this:   
+```    Absolute upper-left X:  67
+  Absolute upper-left Y:  24
+  Relative upper-left X:  0
+  Relative upper-left Y:  0
+  Width: 1299
+  Height: 744
+  Depth: 24
+  Visual: 0x23
+  Visual Class: TrueColor
+  Border width: 0
+  Class: InputOutput
+  Colormap: 0x20 (installed)
+  Bit Gravity State: NorthWestGravity
+  Window Gravity State: NorthWestGravity
+  Backing Store State: NotUseful
+  Save Under State: no
+  Map State: IsViewable
+  Override Redirect State: no
+  Corners:  +67+24  -0+24  -0-0  +67-0
+  -geometry 1299x744-0-0
+```   
+
+From the above output, the window starts at (67,24) which is the co-ordinates of the upper left corner of the window. The width of the window is =1299 and the height=744.   
+Using these info, we could capture/record only this specific window using ffmpeg like this:   
+`ffmpeg -f x11grab -r 25 -s 1299x744 -i :0.0+67,24 /tmp/outputFile.mpg`   
+the `-s` argument takes the size in width x height format and the Xpos and Ypos are specified like this `-i :0.0+Xpos,Ypos`   
