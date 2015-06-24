@@ -76,3 +76,8 @@ Qt 5 configuration options n flags : http://qt.developpez.com/doc/5.0-snapshot/c
 Apply the patch from here :`https://codereview.qt-project.org/#change,48831`   
 ** In case the `ar` , part of the binutils of you cross compiling toolchain says `sorry - this program has been built without plugin support` **   
 Bad sign :/. Time to get a new toolchain which was built with plugin support or If you are building the GNU binutils yourself,use --enable-plugins when you run configure.   
+
+
+
+========================================================================
+Visit <http://praveenpalanisamy.com> for related projects and wikis on Robotics and Computer Vision.
