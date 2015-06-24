@@ -28,3 +28,7 @@ Similarly Find the "CXXFLAGS" and replace it to :
 **DOne**  
 libjpeg-turbo is now installed at /opt/libjpeg-turbo  
 
+
+
+========================================================================
+Visit <http://praveenpalanisamy.com> for related projects and wikis on Robotics and Computer Vision.
