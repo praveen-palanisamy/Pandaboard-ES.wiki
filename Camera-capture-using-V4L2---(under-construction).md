@@ -92,3 +92,8 @@ static void mainloop_v4l2(CvCaptureCAM_V4L* capture) {
 }
    
 ```
+
+
+
+========================================================================
+Visit <http://praveenpalanisamy.com> for related projects and wikis on Robotics and Computer Vision.
