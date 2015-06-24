@@ -72,3 +72,6 @@ When you are done, you can unmount the mounted file system to exit the chroot:
 
  
 
+========================================================================
+Visit <http://praveenpalanisamy.com> for related projects and wikis on Robotics and Computer Vision.
+
