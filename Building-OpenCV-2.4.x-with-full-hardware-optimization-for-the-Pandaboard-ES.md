@@ -88,4 +88,4 @@ If you followed the [[Installing libjpeg turbo on pandaboard with vectorization 
     cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D BUILD_EXAMPLES=ON -DWITH_JPEG=ON -DBUILD_JPEG=OFF -DJPEG_INCLUDE_DIR=/opt/libjpeg-turbo/include/ -DJPEG_LIBRARY=/opt/libjpeg-turbo/lib/libjpeg.a -DUSE_NEON=ON -DWITH_TBB=ON ../ |& tee log_of_cmake.txt  
 
 ========================================================================
-Visit <http://praveenpalanisamy.com> for related projects and wikis on Robotics and Computer Vision.
+Visit <http://praveenp.com> for related projects and wikis on Robotics and Computer Vision.
