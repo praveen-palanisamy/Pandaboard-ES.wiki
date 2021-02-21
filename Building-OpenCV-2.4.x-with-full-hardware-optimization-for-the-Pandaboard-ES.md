@@ -2,7 +2,7 @@ This wiki will walk you through the process of cross compiling the latest (bleed
 
 The host computer is assumed to be running linux (especially Ubuntu).  
 **Obtain the cross compilation tools for the Pandaboard ES**  
-Refer to the [Setting-up-a-cross-compiling-environment-to-build-linux-applications-for-embedded-targets](https://github.com/praveenofpersia/Pandboard-ES/wiki/Setting-up-a-cross-compiling-environment-to-build-linux-applications-for-embedded-targets) wiki for more details on how to do this.  
+Refer to the [Setting-up-a-cross-compiling-environment-to-build-linux-applications-for-embedded-targets](https://github.com/praveen-palanisamy/Pandboard-ES/wiki/Setting-up-a-cross-compiling-environment-to-build-linux-applications-for-embedded-targets) wiki for more details on how to do this.  
 OR simply proceed with :  
 `sudo apt-get install gcc-arm-linux-gnueabihf`
 
